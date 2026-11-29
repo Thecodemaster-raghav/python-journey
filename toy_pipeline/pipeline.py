@@ -173,3 +173,12 @@ def search_or(index, word, word1):
     return either_word
 
 print(search_or(index, "pizza", "you"))
+
+# if the list is empty → return []
+# the FIRST item opens the first clip: video = its video, start = end = its second
+# for each item AFTER the first:
+#     if same video AND second == end + 1 → extend: end = second
+#     else (gap or new video)            → append (video, start, end) to result,
+#                                           open a new clip at this item
+# after the loop: append the last open clip
+# return result
