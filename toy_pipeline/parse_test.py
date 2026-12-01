@@ -1,5 +1,5 @@
 # for testing the output
-from pipeline import search_or, search_and, search, build_index_rows, convert_secs, find_silences, count_words, longest_line, rows, find_texts, convert_to_buckets
+from pipeline import find_index, join_clips, search_or, search_and, search, build_index_rows, convert_secs, find_silences, count_words, longest_line, rows, find_texts, convert_to_buckets
 import pytest
 
 def test_convert_secs():
@@ -51,3 +51,11 @@ def test_search_or():
     index = build_index_rows(rows)
     assert search_or(index, "how", "are") == [('ep1', 7.98)]
     assert search_or(index, "pizza", "you") == [('ep1', 5.5), ('ep1', 7.98)]
+
+def test_join_clips():
+    buckets      = convert_to_buckets(rows)      # (video, second) → texts
+    bucket_index = find_index(buckets)           # word → [(video, second), ...]
+    seconds = search(bucket_index, "hey")
+    assert join_clips(seconds) == [('ep1', 1, 3), ('ep1', 5, 7)]
+    seconds = search(bucket_index, "none")
+    assert join_clips(seconds) == []

@@ -94,10 +94,11 @@ def find_index(buckets):
     for keys, texts in buckets.items():
         for text in texts:
             for words in text.lower().split():
-                if words not in indexes:
-                    indexes[words] = []
-                if keys not in indexes[words]:
-                    indexes[words].append(keys)
+                clean_word = words.strip(string.punctuation)
+                if clean_word not in indexes:
+                    indexes[clean_word] = []
+                if keys not in indexes[clean_word]:
+                    indexes[clean_word].append(keys)
     return indexes
 
 # getting the start point of every sentence from rows
@@ -172,13 +173,29 @@ def search_or(index, word, word1):
     either_word = either(list2, list2)
     return either_word
 
-print(search_or(index, "pizza", "you"))
-
 # if the list is empty → return []
 # the FIRST item opens the first clip: video = its video, start = end = its second
 # for each item AFTER the first:
-#     if same video AND second == end + 1 → extend: end = second
-#     else (gap or new video)            → append (video, start, end) to result,
-#                                           open a new clip at this item
+# if same video AND second == end + 1 → extend: end = second
+# else (gap or new video) → append (video, start, end) to result,
+# open a new clip at this item
 # after the loop: append the last open clip
 # return result
+buckets      = convert_to_buckets(rows)      # (video, second) → texts
+bucket_index = find_index(buckets)           # word → [(video, second), ...]
+seconds = search(bucket_index, "none")
+def join_clips(seconds):
+    clips = []
+    if not seconds:
+        return clips 
+    cur_video, start = seconds[0]
+    end = start
+    for video, second in seconds[1:]:
+        if video == cur_video and second == end + 1:
+            end = second
+        else:
+            # reopening the clip and assigning them using video and seconds from the loop
+            clips.append((cur_video, start, end))
+            cur_video, start, end = video, second, second
+    clips.append((cur_video, start, end))
+    return clips
