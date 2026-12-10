@@ -7,7 +7,6 @@ def read_sample(subtitles):
         encoded_data = sample_data.read()
         new_string_file = encoded_data.split("\n\n")
         return new_string_file
-blocks = read_sample("sample.srt")
 
 def convert_secs(time):
     hours, minutes, leftover = time.split(":")
@@ -31,8 +30,6 @@ def parse(blocks, video_id):
     return merged_blocks
 
 # passing the row and time of silences 
-rows = parse(blocks, "ep1")
-time_in_secs = 0.3
 def find_silences(rows, time_in_secs):
     threshold = []
     for i in range(1, len(rows)):
@@ -43,14 +40,12 @@ def find_silences(rows, time_in_secs):
     return threshold
 
 # function for counting all the words inside rows
-
 def count_words(rows):
     total_words = 0
     for i in rows:
         words = i["text"].split()
         total_words += len(words)
     return total_words
-
 
 # function to return the whole dict which runs the longest
 def longest_line(rows):
@@ -88,7 +83,6 @@ def convert_to_buckets(rows):
     return buckets
 
 # building the index search for finding the words matching with the buckets they fall into
-buckets=convert_to_buckets(rows)
 def find_index(buckets):
     indexes = {}
     for keys, texts in buckets.items():
@@ -102,7 +96,6 @@ def find_index(buckets):
     return indexes
 
 # getting the start point of every sentence from rows
-
 def build_index_rows(rows):
     index = {}
     for row in rows:
@@ -119,7 +112,6 @@ def build_index_rows(rows):
 
 # adding the search layer on top of the rows
 # in dicts .get(key, default) gives out the default instead of crashing 
-index = build_index_rows(rows)
 def search(index, word):
     # here left [] as default so that nothing crashes and a [] list comes as output 
     return index.get(word, []) 
@@ -181,9 +173,6 @@ def search_or(index, word, word1):
 # open a new clip at this item
 # after the loop: append the last open clip
 # return result
-buckets      = convert_to_buckets(rows)      # (video, second) → texts
-bucket_index = find_index(buckets)           # word → [(video, second), ...]
-seconds = search(bucket_index, "none")
 def join_clips(seconds):
     clips = []
     if not seconds:
@@ -199,3 +188,14 @@ def join_clips(seconds):
             cur_video, start, end = video, second, second
     clips.append((cur_video, start, end))
     return clips
+
+def main():
+        blocks = read_sample("sample.srt")
+        rows = parse(blocks, "ep1")
+        buckets=convert_to_buckets(rows) # (video, second) → texts
+        bucket_index = find_index(buckets) # word → [(video, second), ...]
+        seconds = search(bucket_index, "hey")
+        print(join_clips(seconds))
+
+if __name__ == "__main__":
+    main()
