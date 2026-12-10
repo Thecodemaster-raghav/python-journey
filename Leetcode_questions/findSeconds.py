@@ -1,7 +1,4 @@
 # two lists of he and how find the seconds where both the words were spoken at the same time
-
-
-
 def findSeconds(hey, how):
     new_list = []
     i = 0

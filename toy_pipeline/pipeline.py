@@ -141,8 +141,8 @@ def intersect(a,b):
     return new_index
 # 2nd search search layer: the intersection
 def search_and(index, word1, word2):
-    word1 = search(index, "are")
-    word2 = search(index, "you")
+    word1 = search(index, word1)
+    word2 = search(index, word2)
     both_intersect = intersect(word1, word2)
     return both_intersect
 
@@ -170,7 +170,7 @@ def either(c, d):
 def search_or(index, word, word1):
     list1 = search(index, word)
     list2 = search(index, word1)
-    either_word = either(list2, list2)
+    either_word = either(list1, list2)
     return either_word
 
 # if the list is empty → return []
