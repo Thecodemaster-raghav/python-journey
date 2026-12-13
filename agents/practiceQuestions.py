@@ -24,5 +24,18 @@ class Solution(object):
         sorted_words = sorted(total.items(), key=lambda x: x[1], reverse=True)[:2] # to get the top 2 pairs
         return sorted_words        
 
-result = Solution().countWords("raghav Raghav Keshav keshav taran Happy")
+# result = Solution().countWords("raghav Raghav Keshav keshav taran Happy")
+# print(result)
+
+# hashes
+def shard():
+    counter = 0
+    for i in range(1000):
+        old_shard = hash(i) % 16
+        new_shard = hash(i) % 17
+        if old_shard == new_shard:
+            counter = counter + 1
+    return counter
+
+result = shard()
 print(result)
