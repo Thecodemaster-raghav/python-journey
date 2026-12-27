@@ -38,15 +38,21 @@ def main():
         shard = get_shard(key_string)
         before[key_string]=shard
     add_shard("s5")
-    counter = 0
+    moved_shards = 0
+    bad_shard = 0
     for each_num in range(1000):
         new_key = f"user_{each_num}"
         new_shard = get_shard(new_key)
-        old_shard = before[key_string]
-        if old_shard == new_shard:
-            counter += 1
-    print(counter)
-    print(counter/1000*100)
+        old_shard = before[new_key]
+        moved = old_shard != new_shard
+        if moved and new_shard != "s5": # a correctness check; did any key move to the WRONG place? 
+            bad_shard += 1
+        if old_shard != new_shard: # counting which keys did not matched and moved
+            moved_shards += 1
+    print(bad_shard)
+    print(moved_shards)
+    print(moved_shards/1000*100)
+    print(sorted(ring))
 
 if __name__ == "__main__":
     main()
