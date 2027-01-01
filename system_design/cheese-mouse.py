@@ -9,7 +9,7 @@
 # queue empty return -1
 from collections import deque
 
-def mouseANdCheese(grid):
+def mouseAndCheese(grid):
     start = None
     goal = None
     # using enumerate for getting 2 values at a time 
@@ -31,10 +31,19 @@ def mouseANdCheese(grid):
         if front == goal:
             return dist[front]
         for each_val in directions:
-            neighbour = front + directions[each_val]
+            r1, c1 = each_val
+            r2, c2 = front
+            neighbour = (r1 + r2, c1 + c2)
             if neighbour in dist:
                 continue
             else:
                 dist[neighbour] = dist[front] + 1
                 queue.append(neighbour)
     return -1 
+
+grid = ["S..#",
+        ".#..",
+        "...C"]
+
+result = mouseAndCheese(grid)
+print(result)
