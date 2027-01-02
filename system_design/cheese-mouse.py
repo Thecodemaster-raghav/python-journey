@@ -8,7 +8,6 @@
 # else calculate the distance + 1 and store it in a dict dist[neighbour] = dist[curr] + 1 and append the neighbour
 # queue empty return -1
 from collections import deque
-
 def mouseAndCheese(grid):
     start = None
     goal = None
@@ -33,7 +32,15 @@ def mouseAndCheese(grid):
         for each_val in directions:
             r1, c1 = each_val
             r2, c2 = front
-            neighbour = (r1 + r2, c1 + c2)
+            n1 = r1 + r2
+            n2 = c1 + c2
+            neighbour = (n1 , n2)
+            # condition A off the grid
+            if n1<0 or n1>=len(grid) or n2<0 or n2>=len(grid[0]):
+                continue
+            # condition B hits a wall
+            if "#" == grid[n1][n2]:
+                continue
             if neighbour in dist:
                 continue
             else:
